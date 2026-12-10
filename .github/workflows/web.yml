@@ -31,7 +31,7 @@ jobs:
 
   publicar:
     needs: validar
-    if: github_event_name == 'push'
+    if: ${{github_event_name == 'push'}}
     runs-on: ubuntu-latest
 
 
