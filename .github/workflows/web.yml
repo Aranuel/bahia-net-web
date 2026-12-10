@@ -20,12 +20,13 @@ jobs:
      - uses: actions/checkout@v6
 
      - name: Comprobar la web
-     - run: bash scripts/comprobacion.sh
+       run: bash scripts/comprobacion.sh
+
      - name: Subir artefacto
-     if: github.event_name == 'push'
-     uses: actions/upload-pages-artifact@v4
-     with:
-       path: sitio/
+       if: github.event_name == 'push'
+       uses: actions/upload-pages-artifact@v4
+       with:
+         path: sitio/
 
 
   publicar:
