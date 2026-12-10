@@ -9,34 +9,32 @@ on:
 permissions: {}
 
 jobs:
-  validar:
-    runs-on: ubuntu-latest
+ validar:
+  runs-on: ubuntu-latest
 
-    permissions:
-      contents: read
+  permissions:
+   contents: read
 
-    steps:
-     - uses: actions/checkout@v6
-
-       run: bash scripts/comprobacion.sh
-
-     - name: Empaquetar sitio
-       if: github.event_name == 'push'
-       uses: actions/upload-pages-artifact@v4
-       with:
-         path: sitio/
-
-
-  publicar:
-    needs: validar
+  steps:
+   - uses: actions/checkout@v6
+   - run: bash scripts/comprobacion.sh
+   - name: Empaquetar sitio
     if: github.event_name == 'push'
-    runs-on: ubuntu-latest
+    uses: actions/upload-pages-artifact@v4
+    with:
+     path: sitio/
 
-    permissions:
-      pages: write
-      if-token: write
 
-   environment: github-pages
-   steps:
-     - uses: actions/deploy-pages@v4
+ publicar:
+  needs: validar
+  if: github.event_name == 'push'
+  runs-on: ubuntu-latest
+
+  permissions:
+   pages: write
+   if-token: write
+
+  environment: github-pages
+  steps:
+   - uses: actions/deploy-pages@v4
 
